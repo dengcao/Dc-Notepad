@@ -285,12 +285,37 @@ def print_listing(release_dir: Path) -> None:
             print(f"    {p.name}/")
 
 
+def write_source_zip(version: str, release_dir: Path) -> Path:
+    source_zip = release_dir / f"Dc-Notepad_v{version}_source.zip"
+    src_root = f"Dc-Notepad-{version}"
+    with zipfile.ZipFile(source_zip, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
+        for path in sorted(ROOT.rglob("*")):
+            rel = path.relative_to(ROOT)
+            if any(part in SKIP_SOURCE_DIRS for part in rel.parts):
+                continue
+            if path.is_file() and path.suffix not in {".pyc"}:
+                zf.write(path, f"{src_root}/{rel.as_posix()}")
+    return source_zip
+
+
+def refresh_portable_docs(version: str, release_dir: Path) -> None:
+    portable_dir = release_dir / f"Dc-Notepad_v{version}_{ARCH}_portable"
+    if not portable_dir.is_dir():
+        return
+    for name in ("README.md", "LICENSE"):
+        shutil.copy2(ROOT / name, portable_dir / name)
+    zip_path = portable_dir.parent / f"{portable_dir.name}.zip"
+    with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
+        zip_folder(zf, portable_dir, portable_dir.name)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Dc-Notepad release packager")
     parser.add_argument(
         "--finalize",
         action="store_true",
-        help="only recompute SHA256SUMS.txt and RELEASE_NOTES.md over existing release files",
+        help="with existing release files: refresh source archive and portable docs, "
+        "then recompute SHA256SUMS.txt and RELEASE_NOTES.md",
     )
     args = parser.parse_args()
 
@@ -301,6 +326,8 @@ def main() -> None:
     if args.finalize:
         if not release_dir.is_dir():
             raise SystemExit("release/ not found; build the platform packages first")
+        write_source_zip(version, release_dir)
+        refresh_portable_docs(version, release_dir)
         artifacts = collect_artifacts(release_dir)
         write_checksums(release_dir, artifacts)
         write_notes(release_dir, version, artifacts)
@@ -333,15 +360,7 @@ def main() -> None:
     setup = release_dir / f"{name}_{ARCH}_setup.exe"
     shutil.copy2(installer_exe, setup)
 
-    source_zip = release_dir / f"{name}_source.zip"
-    src_root = f"Dc-Notepad-{version}"
-    with zipfile.ZipFile(source_zip, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
-        for path in sorted(ROOT.rglob("*")):
-            rel = path.relative_to(ROOT)
-            if any(part in SKIP_SOURCE_DIRS for part in rel.parts):
-                continue
-            if path.is_file() and path.suffix not in {".pyc"}:
-                zf.write(path, f"{src_root}/{rel.as_posix()}")
+    source_zip = write_source_zip(version, release_dir)
 
     artifacts = collect_artifacts(release_dir)
     write_checksums(release_dir, artifacts)
