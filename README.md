@@ -106,7 +106,7 @@ cargo run -- path/to/file.txt
 python scripts/package.py
 ```
 
-打包脚本（`scripts/package.py`）会执行 `cargo build --release --locked`，并在 `./release` 中生成：
+打包脚本（`scripts/package.py`）会执行 `cargo build --release --locked`，并在 `./release` 中生成（Windows）：
 
 - `Dc-Notepad_v<版本>_windows-x64_portable/` 与同名 `.zip`：绿色便携版（可执行文件 + README + LICENSE）；
 - `Dc-Notepad_v<版本>_windows-x64_standalone.exe`：单文件版（字体、图标、主题全部内嵌）；
@@ -114,9 +114,31 @@ python scripts/package.py
 - `Dc-Notepad_v<版本>_source.zip`：完整源代码包（不含 `target/` 与 `release/`）；
 - `SHA256SUMS.txt` 与 `RELEASE_NOTES.md`：校验值与发布说明。
 
+发布包同时提供 Linux 与 macOS 构建，由对应脚本生成到 `./release`：
+
+- `Dc-Notepad_v<版本>_linux-x64.tar.gz`：Linux 绿色便携版（解压后运行 `./dc-notepad`）；
+- `Dc-Notepad_v<版本>_linux-x64.deb`：Debian / Ubuntu 安装包（安装到 `/usr/bin/dc-notepad`，登记桌面菜单与图标；`sudo apt install ./Dc-Notepad_v<版本>_linux-x64.deb` 安装，`sudo apt remove dc-notepad` 卸载）；
+- `Dc-Notepad_v<版本>_macos-x64.zip` / `Dc-Notepad_v<版本>_macos-arm64.zip`：macOS 应用包（Intel / Apple Silicon，内含 `Dc-Notepad.app`，要求 macOS 10.13+）。
+
 > **Windows 安装程序**：双击 `*_windows-x64_setup.exe` 按向导安装即可，无需管理员权限，默认安装到 `%LOCALAPPDATA%\Programs\Dc-Notepad`；安装后在任意文件（包括 `.txt`、`.md`、各类代码与配置文件）上右键可看到「以 Dc-Notepad 编辑」；可在 Windows「设置 → 应用 → 应用和功能」或安装目录下的 `uninstall.exe` 卸载。支持静默安装：`setup.exe --silent [--dir <安装目录>]`。
 
-> 发布包针对当前构建平台（Windows x64）。Linux / macOS 版本请在对应平台执行 `cargo build --release --locked`，可执行文件位于 `target/release/dc-notepad`。
+```bash
+# Linux（建议 Ubuntu 18.04 环境构建，glibc 2.27 兼容更多发行版；
+# 需先安装：pkg-config libx11-dev libxkbcommon-dev libegl1-mesa-dev libgl1-mesa-dev）
+bash scripts/package_linux.sh <项目根目录> <release 目录>
+
+# macOS 二进制：可在 macOS 上直接 cargo build --release；
+# 也可在 Windows / Linux 上用 zig 交叉编译（pip install cargo-zigbuild + zig）
+rustup target add x86_64-apple-darwin aarch64-apple-darwin
+cargo zigbuild --release --locked --target x86_64-apple-darwin
+cargo zigbuild --release --locked --target aarch64-apple-darwin
+python scripts/package_macos.py
+
+# 汇总三平台产物：重算 SHA256SUMS.txt 与 RELEASE_NOTES.md
+python scripts/package.py --finalize
+```
+
+> **macOS 应用包未使用 Apple 开发者证书签名**：首次启动请按住 Control 点击（或右键）应用图标并选择「打开」；如仍被系统拦截，可执行 `xattr -cr /Applications/Dc-Notepad.app`。
 
 ### 项目结构
 
@@ -130,7 +152,9 @@ Dc-Notepad/
 │  ├─ app.ico / app.rc / app.res / app_res.o  # 多尺寸图标；资源对象链接进主程序 / 安装程序
 │  └─ screenshot.png         # 界面截图
 ├─ scripts/
-│  └─ package.py             # 一键打包发布版本（便携版 / 单文件版 / 安装程序 / 源码包）到 release/
+│  ├─ package.py             # Windows 打包（便携版 / 单文件版 / 安装程序 / 源码包），--finalize 汇总三平台校验与说明
+│  ├─ package_linux.sh       # Linux 打包（tar.gz / .deb，建议 Ubuntu 18.04 环境以兼容 glibc 2.27）
+│  └─ package_macos.py       # macOS 打包（组装 .app 应用包与 zip，支持 x64 与 arm64）
 ├─ installer/                # Windows 安装 / 卸载程序（注册右键菜单、快捷方式与卸载登记）
 │  ├─ Cargo.toml
 │  ├─ build.rs               # 为安装程序链接 assets/app_res.o 图标资源
@@ -250,7 +274,7 @@ cargo run -- path/to/file.txt
 python scripts/package.py
 ```
 
-The script runs `cargo build --release --locked` and writes to `./release`:
+The script runs `cargo build --release --locked` and writes to `./release` (Windows):
 
 - `Dc-Notepad_v<version>_windows-x64_portable/` and the matching `.zip` — portable edition (exe + README + LICENSE);
 - `Dc-Notepad_v<version>_windows-x64_standalone.exe` — single-file edition (fonts, icons and themes embedded);
@@ -258,9 +282,31 @@ The script runs `cargo build --release --locked` and writes to `./release`:
 - `Dc-Notepad_v<version>_source.zip` — full source archive (excluding `target/` and `release/`);
 - `SHA256SUMS.txt` and `RELEASE_NOTES.md` — checksums and release notes.
 
+Linux and macOS builds are produced by the companion scripts into `./release`:
+
+- `Dc-Notepad_v<version>_linux-x64.tar.gz` — portable Linux archive (run `./dc-notepad` after extraction);
+- `Dc-Notepad_v<version>_linux-x64.deb` — Debian / Ubuntu package (installs `/usr/bin/dc-notepad`, desktop entry and icon; `sudo apt install ./Dc-Notepad_v<version>_linux-x64.deb`; uninstall with `sudo apt remove dc-notepad`);
+- `Dc-Notepad_v<version>_macos-x64.zip` / `Dc-Notepad_v<version>_macos-arm64.zip` — macOS app bundles for Intel / Apple Silicon (`Dc-Notepad.app`, macOS 10.13+).
+
 > **Windows installer**: run `*_windows-x64_setup.exe` and follow the wizard — no administrator rights required (default location `%LOCALAPPDATA%\Programs\Dc-Notepad`). After installation, right-clicking any file (including `.txt`, `.md`, source code and config files) shows **以 Dc-Notepad 编辑**; uninstall from Windows Settings → Apps or via `uninstall.exe` in the install folder. Silent install: `setup.exe --silent [--dir <path>]`.
 
-> Packages target the current build platform (Windows x64). For Linux / macOS, run `cargo build --release --locked` on that platform; the binary is `target/release/dc-notepad`.
+```bash
+# Linux (built on Ubuntu 18.04 so glibc 2.27 keeps wide distro compatibility;
+# install first: pkg-config libx11-dev libxkbcommon-dev libegl1-mesa-dev libgl1-mesa-dev)
+bash scripts/package_linux.sh <project-root> <release-dir>
+
+# macOS binaries: `cargo build --release` on a Mac, or cross-compile with zig
+# from Windows / Linux (pip install cargo-zigbuild + zig)
+rustup target add x86_64-apple-darwin aarch64-apple-darwin
+cargo zigbuild --release --locked --target x86_64-apple-darwin
+cargo zigbuild --release --locked --target aarch64-apple-darwin
+python scripts/package_macos.py
+
+# Aggregate all platforms: recompute SHA256SUMS.txt and RELEASE_NOTES.md
+python scripts/package.py --finalize
+```
+
+> **The macOS bundles are not signed with an Apple Developer certificate**: on first launch, Control-click (or right-click) the app and choose **Open**; if it is still blocked, run `xattr -cr /Applications/Dc-Notepad.app`.
 
 ### Project Layout
 
@@ -274,7 +320,9 @@ Dc-Notepad/
 │  ├─ app.ico / app.rc / app.res / app_res.o  # Multi-size icon; resource object is linked into the exe / installer
 │  └─ screenshot.png         # UI screenshot
 ├─ scripts/
-│  └─ package.py             # One-shot packager (portable / standalone / installer / source) -> release/
+│  ├─ package.py             # Windows packager (portable / standalone / installer / source); --finalize aggregates all platforms
+│  ├─ package_linux.sh       # Linux packager (tar.gz / .deb, run on Ubuntu 18.04 for glibc 2.27 compatibility)
+│  └─ package_macos.py       # macOS packager (assembles .app bundles and zips for x64 and arm64)
 ├─ installer/                # Windows setup / uninstaller (right-click menu, shortcuts, uninstall entry)
 │  ├─ Cargo.toml
 │  ├─ build.rs               # Links assets/app_res.o icon resource into the installer
