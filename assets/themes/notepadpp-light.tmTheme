@@ -1,0 +1,807 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>name</key>
+	<string>Notepad++ Default</string>
+	<key>settings</key>
+	<array>
+		<dict>
+			<key>settings</key>
+			<dict>
+				<key>background</key>
+				<string>#FFFFFF</string>
+				<key>foreground</key>
+				<string>#000000</string>
+				<key>caret</key>
+				<string>#8000FF</string>
+				<key>lineHighlight</key>
+				<string>#E8E8FF</string>
+				<key>selection</key>
+				<string>#C0C0C0</string>
+				<key>gutter</key>
+				<string>#E4E4E4</string>
+				<key>gutterForeground</key>
+				<string>#808080</string>
+				<key>guide</key>
+				<string>#C0C0C0</string>
+				<key>activeGuide</key>
+				<string>#C0C0C0</string>
+				<key>bracketsForeground</key>
+				<string>#FF0000</string>
+			</dict>
+		</dict>
+		<!-- ============================ Rust ============================ -->
+		<dict>
+			<key>name</key><string>Rust doc comment</string>
+			<key>scope</key><string>source.rust comment.line.double-slash.doc, source.rust comment.line.documentation, source.rust comment.block.documentation, source.rust comment.line.doc, source.rust comment.block.doc</string>
+			<key>settings</key><dict><key>foreground</key><string>#3F703F</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Rust comment</string>
+			<key>scope</key><string>source.rust comment</string>
+			<key>settings</key><dict><key>foreground</key><string>#007F00</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Rust raw string</string>
+			<key>scope</key><string>source.rust string.quoted.double.raw, source.rust string.quoted.single.raw, source.rust string.raw, source.rust string.unquoted</string>
+			<key>settings</key><dict><key>foreground</key><string>#B090B0</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Rust string</string>
+			<key>scope</key><string>source.rust string, source.rust constant.character</string>
+			<key>settings</key><dict><key>foreground</key><string>#7F007F</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Rust number</string>
+			<key>scope</key><string>source.rust constant.numeric</string>
+			<key>settings</key><dict><key>foreground</key><string>#007F7F</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Rust lifetime</string>
+			<key>scope</key><string>source.rust storage.modifier.lifetime, source.rust keyword.other.lifetime, source.rust entity.name.lifetime, source.rust variable.language.lifetime</string>
+			<key>settings</key><dict><key>foreground</key><string>#007F7F</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Rust raw string punctuation</string>
+			<key>scope</key><string>source.rust string.quoted.double.raw punctuation, source.rust string.quoted.double.raw storage.type, source.rust string.quoted.single.raw punctuation, source.rust string.quoted.single.raw storage.type</string>
+			<key>settings</key><dict><key>foreground</key><string>#B090B0</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Rust operator and punctuation</string>
+			<key>scope</key><string>source.rust keyword.operator, source.rust punctuation - comment - string</string>
+			<key>settings</key><dict><key>foreground</key><string>#000000</string><key>fontStyle</key><string>bold</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Rust keyword</string>
+			<key>scope</key><string>source.rust keyword, source.rust storage.type, source.rust storage.modifier</string>
+			<key>settings</key><dict><key>foreground</key><string>#00007F</string><key>fontStyle</key><string>bold</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Rust constant language</string>
+			<key>scope</key><string>source.rust constant.language, source.rust variable.language</string>
+			<key>settings</key><dict><key>foreground</key><string>#00007F</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Rust macro</string>
+			<key>scope</key><string>source.rust support.macro, source.rust entity.name.macro, source.rust entity.name.function.macro, source.rust storage.type.macro</string>
+			<key>settings</key><dict><key>foreground</key><string>#7F7F00</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Rust invalid</string>
+			<key>scope</key><string>source.rust invalid</string>
+			<key>settings</key><dict><key>foreground</key><string>#000000</string><key>background</key><string>#E0C0E0</string></dict>
+		</dict>
+		<!-- ============================ Python ============================ -->
+		<dict>
+			<key>name</key><string>Python triple / docstring</string>
+			<key>scope</key><string>source.python string.quoted.triple, source.python string.quoted.double.block, source.python string.quoted.single.block, source.python string.quoted.docstring, source.python comment.block, source.python comment.block.documentation</string>
+			<key>settings</key><dict><key>foreground</key><string>#FF8000</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Python comment</string>
+			<key>scope</key><string>source.python comment</string>
+			<key>settings</key><dict><key>foreground</key><string>#008000</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Python string</string>
+			<key>scope</key><string>source.python string, source.python constant.character</string>
+			<key>settings</key><dict><key>foreground</key><string>#808080</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Python number</string>
+			<key>scope</key><string>source.python constant.numeric</string>
+			<key>settings</key><dict><key>foreground</key><string>#FF0000</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Python operator</string>
+			<key>scope</key><string>source.python keyword.operator</string>
+			<key>settings</key><dict><key>foreground</key><string>#000080</string><key>fontStyle</key><string>bold</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Python keyword</string>
+			<key>scope</key><string>source.python keyword, source.python storage.type, source.python constant.language</string>
+			<key>settings</key><dict><key>foreground</key><string>#0000FF</string><key>fontStyle</key><string>bold</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Python def name</string>
+			<key>scope</key><string>source.python entity.name.function</string>
+			<key>settings</key><dict><key>foreground</key><string>#FF00FF</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Python class name</string>
+			<key>scope</key><string>source.python entity.name.type.class, source.python entity.name.class</string>
+			<key>settings</key><dict><key>foreground</key><string>#000000</string><key>fontStyle</key><string>bold</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Python builtin</string>
+			<key>scope</key><string>source.python support.function.builtin, source.python support.type.builtin, source.python support.class.builtin, source.python support.function.magic</string>
+			<key>settings</key><dict><key>foreground</key><string>#880088</string><key>fontStyle</key><string>bold</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Python decorator</string>
+			<key>scope</key><string>source.python meta.function.decorator, source.python entity.name.function.decorator, source.python punctuation.definition.decorator, source.python meta.annotation, source.python variable.annotation, source.python punctuation.definition.annotation</string>
+			<key>settings</key><dict><key>foreground</key><string>#FF8000</string></dict>
+		</dict>
+		<!-- ============================ JavaScript ============================ -->
+		<dict>
+			<key>name</key><string>JS regexp</string>
+			<key>scope</key><string>source.js string.regexp, source.js string.regexp keyword.other</string>
+			<key>settings</key><dict><key>foreground</key><string>#000000</string><key>fontStyle</key><string>bold</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>JS comment</string>
+			<key>scope</key><string>source.js comment</string>
+			<key>settings</key><dict><key>foreground</key><string>#008000</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>JS string</string>
+			<key>scope</key><string>source.js string, source.js constant.character</string>
+			<key>settings</key><dict><key>foreground</key><string>#808080</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>JS number</string>
+			<key>scope</key><string>source.js constant.numeric</string>
+			<key>settings</key><dict><key>foreground</key><string>#FF8000</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>JS operator</string>
+			<key>scope</key><string>source.js keyword.operator</string>
+			<key>settings</key><dict><key>foreground</key><string>#000080</string><key>fontStyle</key><string>bold</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>JS keyword</string>
+			<key>scope</key><string>source.js keyword, source.js storage.type</string>
+			<key>settings</key><dict><key>foreground</key><string>#0000FF</string><key>fontStyle</key><string>bold</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>JS type</string>
+			<key>scope</key><string>source.js support.class, source.js support.type</string>
+			<key>settings</key><dict><key>foreground</key><string>#8000FF</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>JS window instruction</string>
+			<key>scope</key><string>source.js support.type.object.dom, source.js support.class.dom, source.js support.constant.dom, source.js variable.language.window, source.js support.type.object.console</string>
+			<key>settings</key><dict><key>foreground</key><string>#804000</string><key>fontStyle</key><string>bold</string></dict>
+		</dict>
+		<!-- ============================ JSON ============================ -->
+		<dict>
+			<key>name</key><string>JSON property</string>
+			<key>scope</key><string>source.json meta.structure.dictionary.key</string>
+			<key>settings</key><dict><key>foreground</key><string>#8000FF</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>JSON keyword</string>
+			<key>scope</key><string>source.json constant.language</string>
+			<key>settings</key><dict><key>foreground</key><string>#18AF8A</string><key>fontStyle</key><string>bold</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>JSON escape</string>
+			<key>scope</key><string>source.json constant.character.escape</string>
+			<key>settings</key><dict><key>foreground</key><string>#0000FF</string><key>fontStyle</key><string>bold</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>JSON number</string>
+			<key>scope</key><string>source.json constant.numeric</string>
+			<key>settings</key><dict><key>foreground</key><string>#FF8000</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>JSON string</string>
+			<key>scope</key><string>source.json string</string>
+			<key>settings</key><dict><key>foreground</key><string>#800000</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>JSON operator</string>
+			<key>scope</key><string>source.json keyword.operator</string>
+			<key>settings</key><dict><key>foreground</key><string>#000000</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>JSON comment</string>
+			<key>settings</key><dict><key>foreground</key><string>#008000</string></dict>
+			<key>scope</key><string>source.json comment</string>
+		</dict>
+		<!-- ============================ HTML ============================ -->
+		<dict>
+			<key>name</key><string>HTML comment</string>
+			<key>scope</key><string>text.html comment</string>
+			<key>settings</key><dict><key>foreground</key><string>#008000</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>HTML cdata</string>
+			<key>scope</key><string>text.html meta.tag.SGML.cdata, text.html cdata</string>
+			<key>settings</key><dict><key>foreground</key><string>#FF8000</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>HTML entity</string>
+			<key>scope</key><string>text.html constant.character.entity</string>
+			<key>settings</key><dict><key>foreground</key><string>#000000</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>HTML tag</string>
+			<key>scope</key><string>text.html entity.name.tag</string>
+			<key>settings</key><dict><key>foreground</key><string>#0000FF</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>HTML attribute</string>
+			<key>scope</key><string>text.html entity.other.attribute-name</string>
+			<key>settings</key><dict><key>foreground</key><string>#FF0000</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>HTML string</string>
+			<key>scope</key><string>text.html string - source.js - source.css - source.php - source.python - source.json - embedding.php</string>
+			<key>settings</key><dict><key>foreground</key><string>#8000FF</string><key>fontStyle</key><string>bold</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>HTML number</string>
+			<key>scope</key><string>text.html constant.numeric</string>
+			<key>settings</key><dict><key>foreground</key><string>#FF0000</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>HTML default</string>
+			<key>scope</key><string>text.html.basic - embedding.php - source.php - source.js - source.css - source.python - source.json</string>
+			<key>settings</key><dict><key>foreground</key><string>#000000</string><key>fontStyle</key><string>bold</string></dict>
+		</dict>
+		<!-- ============================ XML ============================ -->
+		<dict>
+			<key>name</key><string>XML declaration</string>
+			<key>scope</key><string>text.xml meta.tag.preprocessor</string>
+			<key>settings</key><dict><key>foreground</key><string>#FF0000</string><key>background</key><string>#FFFF00</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>XML tag</string>
+			<key>scope</key><string>text.xml entity.name.tag, text.xml entity.other.attribute-name</string>
+			<key>settings</key><dict><key>foreground</key><string>#FF0000</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>XML comment</string>
+			<key>scope</key><string>text.xml comment</string>
+			<key>settings</key><dict><key>foreground</key><string>#008000</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>XML string</string>
+			<key>scope</key><string>text.xml string</string>
+			<key>settings</key><dict><key>foreground</key><string>#808080</string></dict>
+		</dict>
+		<!-- ============================ CSS ============================ -->
+		<dict>
+			<key>name</key><string>CSS comment</string>
+			<key>scope</key><string>source.css comment</string>
+			<key>settings</key><dict><key>foreground</key><string>#008000</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>CSS pseudo</string>
+			<key>scope</key><string>source.css entity.other.attribute-name.pseudo-class, source.css entity.other.attribute-name.pseudo-element, source.css entity.other.pseudo-class, source.css entity.other.pseudo-element</string>
+			<key>settings</key><dict><key>foreground</key><string>#FF8000</string><key>fontStyle</key><string>bold</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>CSS id</string>
+			<key>scope</key><string>source.css entity.other.attribute-name.id</string>
+			<key>settings</key><dict><key>foreground</key><string>#0080FF</string><key>fontStyle</key><string>bold</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>CSS class</string>
+			<key>scope</key><string>source.css entity.other.attribute-name.class</string>
+			<key>settings</key><dict><key>foreground</key><string>#FF0000</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>CSS attribute</string>
+			<key>scope</key><string>source.css entity.other.attribute-name</string>
+			<key>settings</key><dict><key>foreground</key><string>#800000</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>CSS tag</string>
+			<key>scope</key><string>source.css entity.name.tag</string>
+			<key>settings</key><dict><key>foreground</key><string>#0000FF</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>CSS property</string>
+			<key>scope</key><string>source.css support.type.property-name</string>
+			<key>settings</key><dict><key>foreground</key><string>#800000</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>CSS important</string>
+			<key>scope</key><string>source.css keyword.other.important</string>
+			<key>settings</key><dict><key>foreground</key><string>#FF0000</string><key>fontStyle</key><string>bold</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>CSS directive</string>
+			<key>scope</key><string>source.css keyword.control.at-rule, source.css keyword.control</string>
+			<key>settings</key><dict><key>foreground</key><string>#0080FF</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>CSS value</string>
+			<key>scope</key><string>source.css support.constant.property-value, source.css constant.numeric, source.css keyword.other.unit, source.css support.constant.color, source.css constant.other.color</string>
+			<key>settings</key><dict><key>foreground</key><string>#000000</string><key>fontStyle</key><string>bold</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>CSS variable</string>
+			<key>scope</key><string>source.css variable</string>
+			<key>settings</key><dict><key>foreground</key><string>#DD9900</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>CSS string</string>
+			<key>scope</key><string>source.css string</string>
+			<key>settings</key><dict><key>foreground</key><string>#808080</string></dict>
+		</dict>
+		<!-- ============================ PHP ============================ -->
+		<dict>
+			<key>name</key><string>PHP comment</string>
+			<key>scope</key><string>source.php comment</string>
+			<key>settings</key><dict><key>foreground</key><string>#008000</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>PHP operator</string>
+			<key>scope</key><string>source.php keyword.operator</string>
+			<key>settings</key><dict><key>foreground</key><string>#8000FF</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>PHP keyword</string>
+			<key>scope</key><string>source.php keyword, source.php storage.type, source.php storage.modifier</string>
+			<key>settings</key><dict><key>foreground</key><string>#0000FF</string><key>fontStyle</key><string>bold</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>PHP variable</string>
+			<key>scope</key><string>source.php variable</string>
+			<key>settings</key><dict><key>foreground</key><string>#000080</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>PHP number</string>
+			<key>scope</key><string>source.php constant.numeric</string>
+			<key>settings</key><dict><key>foreground</key><string>#FF8000</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>PHP string</string>
+			<key>scope</key><string>source.php string, source.php constant.character</string>
+			<key>settings</key><dict><key>foreground</key><string>#808080</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>PHP predefined</string>
+			<key>scope</key><string>source.php support.function, source.php support.constant</string>
+			<key>settings</key><dict><key>foreground</key><string>#3333FF</string><key>fontStyle</key><string>bold</string></dict>
+		</dict>
+		<!-- ============================ Ruby ============================ -->
+		<dict>
+			<key>name</key><string>Ruby comment</string>
+			<key>scope</key><string>source.ruby comment</string>
+			<key>settings</key><dict><key>foreground</key><string>#008000</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Ruby regexp</string>
+			<key>scope</key><string>source.ruby string.regexp</string>
+			<key>settings</key><dict><key>foreground</key><string>#0080FF</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Ruby number</string>
+			<key>scope</key><string>source.ruby constant.numeric</string>
+			<key>settings</key><dict><key>foreground</key><string>#FF8000</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Ruby string</string>
+			<key>scope</key><string>source.ruby string</string>
+			<key>settings</key><dict><key>foreground</key><string>#808080</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Ruby char</string>
+			<key>scope</key><string>source.ruby constant.character</string>
+			<key>settings</key><dict><key>foreground</key><string>#808000</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Ruby operator</string>
+			<key>scope</key><string>source.ruby keyword.operator</string>
+			<key>settings</key><dict><key>foreground</key><string>#000080</string><key>fontStyle</key><string>bold</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Ruby keyword</string>
+			<key>scope</key><string>source.ruby keyword, source.ruby storage.type, source.ruby storage.modifier</string>
+			<key>settings</key><dict><key>foreground</key><string>#0000FF</string><key>fontStyle</key><string>bold</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Ruby class name</string>
+			<key>scope</key><string>source.ruby entity.name.type.class, source.ruby entity.name.class, source.ruby constant.language</string>
+			<key>settings</key><dict><key>foreground</key><string>#0080C0</string><key>fontStyle</key><string>bold</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Ruby def name</string>
+			<key>scope</key><string>source.ruby entity.name.function</string>
+			<key>settings</key><dict><key>foreground</key><string>#8080FF</string><key>fontStyle</key><string>bold</string></dict>
+		</dict>
+		<!-- ============================ Shell ============================ -->
+		<dict>
+			<key>name</key><string>Shell comment</string>
+			<key>scope</key><string>source.shell comment</string>
+			<key>settings</key><dict><key>foreground</key><string>#008000</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Shell backtick</string>
+			<key>scope</key><string>source.shell string.quoted.backtick</string>
+			<key>settings</key><dict><key>foreground</key><string>#804040</string><key>fontStyle</key><string>bold</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Shell number</string>
+			<key>scope</key><string>source.shell constant.numeric</string>
+			<key>settings</key><dict><key>foreground</key><string>#FF0000</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Shell string</string>
+			<key>scope</key><string>source.shell string</string>
+			<key>settings</key><dict><key>foreground</key><string>#808080</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Shell operator</string>
+			<key>scope</key><string>source.shell keyword.operator</string>
+			<key>settings</key><dict><key>foreground</key><string>#804000</string><key>fontStyle</key><string>bold</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Shell keyword</string>
+			<key>scope</key><string>source.shell keyword</string>
+			<key>settings</key><dict><key>foreground</key><string>#0000FF</string><key>fontStyle</key><string>bold</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Shell variable</string>
+			<key>scope</key><string>source.shell variable</string>
+			<key>settings</key><dict><key>foreground</key><string>#FF8040</string><key>fontStyle</key><string>bold</string></dict>
+		</dict>
+		<!-- ============================ SQL ============================ -->
+		<dict>
+			<key>name</key><string>SQL comment</string>
+			<key>scope</key><string>source.sql comment</string>
+			<key>settings</key><dict><key>foreground</key><string>#008000</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>SQL operator</string>
+			<key>scope</key><string>source.sql keyword.operator</string>
+			<key>settings</key><dict><key>foreground</key><string>#000080</string><key>fontStyle</key><string>bold</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>SQL type</string>
+			<key>scope</key><string>source.sql storage.type, source.sql support.type</string>
+			<key>settings</key><dict><key>foreground</key><string>#8000FF</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>SQL keyword</string>
+			<key>scope</key><string>source.sql keyword</string>
+			<key>settings</key><dict><key>foreground</key><string>#0000FF</string><key>fontStyle</key><string>bold</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>SQL number</string>
+			<key>scope</key><string>source.sql constant.numeric</string>
+			<key>settings</key><dict><key>foreground</key><string>#FF8000</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>SQL string</string>
+			<key>scope</key><string>source.sql string</string>
+			<key>settings</key><dict><key>foreground</key><string>#808080</string></dict>
+		</dict>
+		<!-- ============================ YAML ============================ -->
+		<dict>
+			<key>name</key><string>YAML comment</string>
+			<key>scope</key><string>source.yaml comment</string>
+			<key>settings</key><dict><key>foreground</key><string>#008000</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>YAML key</string>
+			<key>scope</key><string>source.yaml entity.name.tag</string>
+			<key>settings</key><dict><key>foreground</key><string>#000080</string><key>fontStyle</key><string>bold</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>YAML keyword</string>
+			<key>scope</key><string>source.yaml keyword</string>
+			<key>settings</key><dict><key>foreground</key><string>#0000FF</string><key>fontStyle</key><string>bold</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>YAML number</string>
+			<key>scope</key><string>source.yaml constant.numeric</string>
+			<key>settings</key><dict><key>foreground</key><string>#FF8040</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>YAML reference</string>
+			<key>scope</key><string>source.yaml constant.anchor, source.yaml entity.other.anchor, source.yaml variable</string>
+			<key>settings</key><dict><key>foreground</key><string>#804000</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>YAML text</string>
+			<key>scope</key><string>source.yaml string</string>
+			<key>settings</key><dict><key>foreground</key><string>#808080</string><key>fontStyle</key><string>bold</string></dict>
+		</dict>
+		<!-- ============================ Diff ============================ -->
+		<dict>
+			<key>name</key><string>Diff header</string>
+			<key>scope</key><string>source.diff meta.diff.header</string>
+			<key>settings</key><dict><key>foreground</key><string>#8000FF</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Diff inserted</string>
+			<key>scope</key><string>source.diff markup.inserted</string>
+			<key>settings</key><dict><key>foreground</key><string>#0080FF</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Diff deleted</string>
+			<key>scope</key><string>source.diff markup.deleted</string>
+			<key>settings</key><dict><key>foreground</key><string>#808040</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Diff changed</string>
+			<key>scope</key><string>source.diff markup.changed</string>
+			<key>settings</key><dict><key>foreground</key><string>#FF8000</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Diff comment</string>
+			<key>scope</key><string>source.diff comment</string>
+			<key>settings</key><dict><key>foreground</key><string>#008000</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Diff command</string>
+			<key>scope</key><string>source.diff keyword</string>
+			<key>settings</key><dict><key>foreground</key><string>#0000FF</string><key>fontStyle</key><string>bold</string></dict>
+		</dict>
+		<!-- ============================ Lua / Perl / R ============================ -->
+		<dict>
+			<key>name</key><string>Lua comment</string>
+			<key>scope</key><string>source.lua comment</string>
+			<key>settings</key><dict><key>foreground</key><string>#008000</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Lua builtin function</string>
+			<key>scope</key><string>source.lua support.function.builtin</string>
+			<key>settings</key><dict><key>foreground</key><string>#0080C0</string><key>fontStyle</key><string>bold</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Lua function</string>
+			<key>scope</key><string>source.lua entity.name.function, source.lua support.function</string>
+			<key>settings</key><dict><key>foreground</key><string>#8000FF</string><key>fontStyle</key><string>bold</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Lua operator</string>
+			<key>scope</key><string>source.lua keyword.operator</string>
+			<key>settings</key><dict><key>foreground</key><string>#000080</string><key>fontStyle</key><string>bold</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Lua keyword</string>
+			<key>scope</key><string>source.lua keyword, source.lua storage.type</string>
+			<key>settings</key><dict><key>foreground</key><string>#0000FF</string><key>fontStyle</key><string>bold</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Lua number</string>
+			<key>scope</key><string>source.lua constant.numeric</string>
+			<key>settings</key><dict><key>foreground</key><string>#FF8000</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Lua string</string>
+			<key>scope</key><string>source.lua string</string>
+			<key>settings</key><dict><key>foreground</key><string>#808080</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Perl comment</string>
+			<key>scope</key><string>source.perl comment</string>
+			<key>settings</key><dict><key>foreground</key><string>#008000</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Perl operator</string>
+			<key>scope</key><string>source.perl keyword.operator</string>
+			<key>settings</key><dict><key>foreground</key><string>#000080</string><key>fontStyle</key><string>bold</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Perl keyword</string>
+			<key>scope</key><string>source.perl keyword, source.perl storage.type</string>
+			<key>settings</key><dict><key>foreground</key><string>#0000FF</string><key>fontStyle</key><string>bold</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Perl scalar</string>
+			<key>scope</key><string>source.perl variable.other.readwrite, source.perl variable.other</string>
+			<key>settings</key><dict><key>foreground</key><string>#FF8000</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Perl number</string>
+			<key>scope</key><string>source.perl constant.numeric</string>
+			<key>settings</key><dict><key>foreground</key><string>#FF8000</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Perl string</string>
+			<key>scope</key><string>source.perl string</string>
+			<key>settings</key><dict><key>foreground</key><string>#808080</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>R comment</string>
+			<key>scope</key><string>source.r comment</string>
+			<key>settings</key><dict><key>foreground</key><string>#008000</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>R operator</string>
+			<key>scope</key><string>source.r keyword.operator</string>
+			<key>settings</key><dict><key>foreground</key><string>#000080</string><key>fontStyle</key><string>bold</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>R keyword</string>
+			<key>scope</key><string>source.r keyword, source.r storage.type</string>
+			<key>settings</key><dict><key>foreground</key><string>#0000FF</string><key>fontStyle</key><string>bold</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>R function</string>
+			<key>scope</key><string>source.r support.function</string>
+			<key>settings</key><dict><key>foreground</key><string>#8000FF</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>R number</string>
+			<key>scope</key><string>source.r constant.numeric</string>
+			<key>settings</key><dict><key>foreground</key><string>#FF8000</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>R string</string>
+			<key>scope</key><string>source.r string</string>
+			<key>settings</key><dict><key>foreground</key><string>#808080</string></dict>
+		</dict>
+		<!-- ============================ Go / Batch / INI / Makefile ============================ -->
+		<dict>
+			<key>name</key><string>Go comment</string>
+			<key>scope</key><string>source.go comment</string>
+			<key>settings</key><dict><key>foreground</key><string>#008000</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Go type</string>
+			<key>scope</key><string>source.go support.type, source.go support.class</string>
+			<key>settings</key><dict><key>foreground</key><string>#8000FF</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>C# namespace</string>
+			<key>scope</key><string>source.cs storage.type.namespace</string>
+			<key>settings</key><dict><key>foreground</key><string>#0000FF</string><key>fontStyle</key><string>bold</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Go keyword</string>
+			<key>scope</key><string>source.go keyword, source.go storage.type</string>
+			<key>settings</key><dict><key>foreground</key><string>#0000FF</string><key>fontStyle</key><string>bold</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Go constant</string>
+			<key>scope</key><string>source.go constant.language</string>
+			<key>settings</key><dict><key>foreground</key><string>#0000FF</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Batch comment</string>
+			<key>scope</key><string>source.dosbatch comment, source.dosbatch keyword.command.rem</string>
+			<key>settings</key><dict><key>foreground</key><string>#008000</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Batch keyword</string>
+			<key>scope</key><string>source.dosbatch keyword</string>
+			<key>settings</key><dict><key>foreground</key><string>#0000FF</string><key>fontStyle</key><string>bold</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Batch variable</string>
+			<key>scope</key><string>source.dosbatch variable</string>
+			<key>settings</key><dict><key>foreground</key><string>#FF8000</string><key>fontStyle</key><string>bold</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Batch label</string>
+			<key>scope</key><string>source.dosbatch entity.name.label</string>
+			<key>settings</key><dict><key>foreground</key><string>#FF0000</string><key>fontStyle</key><string>bold</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>INI comment</string>
+			<key>scope</key><string>source.ini comment</string>
+			<key>settings</key><dict><key>foreground</key><string>#008000</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>INI section</string>
+			<key>scope</key><string>source.ini entity.name.section</string>
+			<key>settings</key><dict><key>foreground</key><string>#8000FF</string><key>fontStyle</key><string>bold</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>INI key</string>
+			<key>scope</key><string>source.ini keyword</string>
+			<key>settings</key><dict><key>foreground</key><string>#0000FF</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Makefile comment</string>
+			<key>scope</key><string>source.makefile comment</string>
+			<key>settings</key><dict><key>foreground</key><string>#008000</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Makefile target</string>
+			<key>scope</key><string>source.makefile entity.name.function</string>
+			<key>settings</key><dict><key>foreground</key><string>#FF0000</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Makefile variable</string>
+			<key>scope</key><string>source.makefile variable</string>
+			<key>settings</key><dict><key>foreground</key><string>#000080</string><key>fontStyle</key><string>bold</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Makefile keyword</string>
+			<key>scope</key><string>source.makefile keyword</string>
+			<key>settings</key><dict><key>foreground</key><string>#0000FF</string></dict>
+		</dict>
+		<!-- ============================ Generic C-like ============================ -->
+		<dict>
+			<key>name</key><string>Preprocessor</string>
+			<key>scope</key><string>meta.preprocessor</string>
+			<key>settings</key><dict><key>foreground</key><string>#804000</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Preprocessor tokens</string>
+			<key>scope</key><string>meta.preprocessor keyword, meta.preprocessor string, meta.preprocessor constant, meta.preprocessor entity</string>
+			<key>settings</key><dict><key>foreground</key><string>#804000</string><key>fontStyle</key><string>normal</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Diff range</string>
+			<key>scope</key><string>source.diff meta.diff.range</string>
+			<key>settings</key><dict><key>foreground</key><string>#FF8000</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Operator</string>
+			<key>scope</key><string>keyword.operator</string>
+			<key>settings</key><dict><key>foreground</key><string>#000080</string><key>fontStyle</key><string>bold</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Storage modifier</string>
+			<key>scope</key><string>storage.modifier</string>
+			<key>settings</key><dict><key>foreground</key><string>#0000FF</string><key>fontStyle</key><string>bold</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Keyword</string>
+			<key>scope</key><string>keyword</string>
+			<key>settings</key><dict><key>foreground</key><string>#0000FF</string><key>fontStyle</key><string>bold</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Type</string>
+			<key>scope</key><string>storage.type</string>
+			<key>settings</key><dict><key>foreground</key><string>#8000FF</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Constant language</string>
+			<key>scope</key><string>constant.language</string>
+			<key>settings</key><dict><key>foreground</key><string>#0000FF</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Number</string>
+			<key>scope</key><string>constant.numeric</string>
+			<key>settings</key><dict><key>foreground</key><string>#FF8000</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Character</string>
+			<key>scope</key><string>constant.character</string>
+			<key>settings</key><dict><key>foreground</key><string>#808080</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>String</string>
+			<key>scope</key><string>string</string>
+			<key>settings</key><dict><key>foreground</key><string>#808080</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Documentation comment</string>
+			<key>scope</key><string>comment.block.documentation, comment.line.documentation</string>
+			<key>settings</key><dict><key>foreground</key><string>#008080</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Comment</string>
+			<key>scope</key><string>comment</string>
+			<key>settings</key><dict><key>foreground</key><string>#008000</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Invalid</string>
+			<key>scope</key><string>invalid</string>
+			<key>settings</key><dict><key>foreground</key><string>#000000</string><key>background</key><string>#E0C0E0</string></dict>
+		</dict>
+	</array>
+</dict>
+</plist>

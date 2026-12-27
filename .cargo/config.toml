@@ -1,0 +1,16 @@
+[source.crates-io]
+replace-with = "rsproxy-sparse"
+
+[source.rsproxy-sparse]
+registry = "sparse+https://rsproxy.cn/index/"
+
+[net]
+git-fetch-with-cli = true
+
+[build]
+jobs = 6
+
+# Extra import library search path for the windows-gnu target.
+# Provides libshlwapi.a when linking without a full MinGW installation.
+[target.x86_64-pc-windows-gnu]
+rustflags = ["-L", "native=.cargo/gnu-libs"]

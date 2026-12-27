@@ -1,0 +1,10 @@
+/target/
+**/*.rs.bk
+*.pdb
+.idea/
+.vscode/
+*.user
+dist/
+
+# installer payload staged at package time
+installer/payload/

@@ -1,0 +1,4 @@
+b3833f6a22b91ce2a3e7547bac311bcbe87cf2633cf5fc3179abed90c971b753  Dc-Notepad_v0.1.0_source.zip
+526739520b55994ff7bc7c82bc3a4e89270694ffd9bcc2afa1a029d4b4dd28af  Dc-Notepad_v0.1.0_windows-x64_portable.zip
+d60b1bb2a66c29ca921fc17b2050889b6b1698e57b50effd7ef29ae0e8fc6a56  Dc-Notepad_v0.1.0_windows-x64_setup.exe
+eeb4489d9b9467dfe78f537b9d3e5b9c642a6bee6f3aff1418fd13a2265ee4bd  Dc-Notepad_v0.1.0_windows-x64_standalone.exe
